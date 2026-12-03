@@ -448,3 +448,19 @@ Situação: uma ferramenta que detecta automaticamente o dialeto, o padrão e o 
 - Unverified: running Fortran and C++ outputs after formatting, and generation on Windows.
 
 **再開メッセージ / Resume message**: 前の続きです。`F:\runo\PORTING.md` の末尾を読み、変換系(Fortran・C++ の出力、DB 付きの出力、2RPoRea、Reaxt、言語間変換)を生成物を実行して確かめながら 2026-12-03 21:00 まで確認なしで進めてください。 / Continuing: read the end of `F:\runo\PORTING.md` and keep verifying converter outputs (Fortran and C++, outputs with a database, 2RPoRea, Reaxt, cross-language conversion) until 2026-12-03 21:00 without asking.
+
+## 2026-12-03 Windows 上での pl2pl 生成を確認 / pl2pl generation checked on Windows
+
+**日本語**
+- Windows で COBOL の小さな見本を `pl2pl web --backend rust-axum` で変換し、ビルド・起動・呼び出し(`{"program":"hello"}` で200)を確認。画面200、無い名前404、約70KBの本文413。
+- COBOL_to を修正: 生成する `Cargo.toml` の古い `F:\RPoem` の注記と、変換コードの命名警告をなくした。試験26件成功。
+- 条件: `cobol_to` が PATH に必要。呼び出し名はファイル名(小文字の `hello`)。
+- 未確認: この PC に C コンパイラが無いため、C・C++・Fortran の Windows 上の生成。ほかの backend の Windows 上のビルド。
+
+**English**
+- On Windows, a small COBOL sample converted with `pl2pl web --backend rust-axum` builds, starts and answers (200 for `{"program":"hello"}`); page 200, unknown name 404, ~70 KB body 413.
+- Fixed COBOL_to: removed the stale `F:\RPoem` comment in the generated `Cargo.toml` and the naming warning in converted code. 26 tests pass.
+- Requirements: `cobol_to` must be on PATH; the call name is the file name (lowercase `hello`).
+- Unverified: C, C++ and Fortran generation on Windows (no C compiler on this PC), and other backends on Windows.
+
+**再開メッセージ / Resume message**: 前の続きです。`F:\runo\PORTING.md` の末尾を読み、Windows 上の他の backend の生成、rust-wasm 画面、RMojo を進めてください。 / Continuing: read the end of `F:\runo\PORTING.md`, then check other backends on Windows, the rust-wasm page and RMojo.
