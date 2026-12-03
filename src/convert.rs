@@ -3741,7 +3741,7 @@ pub fn to_python(p: &Program) -> String {
 }
 
 pub fn to_rust(p: &Program) -> String {
-    let mut o = String::from("// COBOL_to generated. 数値は i64(10^小数桁 倍した整数)、文字は String。\n#![allow(unreachable_code, unused_parens, unused_assignments, unused_mut, unused_variables, dead_code)]\n");
+    let mut o = String::from("// COBOL_to generated. 数値は i64(10^小数桁 倍した整数)、文字は String。\n#![allow(unreachable_code, unused_parens, unused_assignments, unused_mut, unused_variables, dead_code, non_snake_case)]\n");
     o += &note_lines(p, "//");
     o += "\n/// CALL \"NAME\" の呼び先(引数は文字列化して渡す)\npub type Ext = fn(&str, Vec<String>);\n\n";
     if p.uses_sql {

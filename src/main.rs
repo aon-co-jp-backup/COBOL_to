@@ -145,7 +145,7 @@ fn scaffold(t: Target, out: &Path, mods: &[String]) {
             write(&out.join("Cargo.toml"), &format!("[package]\nname = \"cobol_to-out\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[lib]\nname = \"cobol_to_out\"\npath = \"src/lib.rs\"\n\n[[bin]]\nname = \"cobol_to-server\"\npath = \"src/main.rs\"\n\n[dependencies]\nopen-runo-poem-compat = {{ path = \"{rp}/crates/open-runo-poem-compat\" }}\nopen-runo-poem-compat-macro = {{ path = \"{rp}/crates/open-runo-poem-compat-macro\" }}\nserde_json = \"1\"\ntokio = {{ version = \"1\", features = [\"rt-multi-thread\", \"macros\", \"net\"] }}\n"));
             write(&out.join("src/main.rs"), SERVER_RS);
         } else {
-            write(&out.join("Cargo.toml"), "[package]\nname = \"cobol_to-out\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[dependencies]\n# 最新版を入れる: cargo add tokio --features full ; cargo add poem (RPoem は F:\\RPoem を path 依存で追加)\n");
+            write(&out.join("Cargo.toml"), "[package]\nname = \"cobol_to-out\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[dependencies]\n# 依存は使う側が追加する: cargo add tokio ; cargo add poem または axum\n");
         }
         write(&out.join("src/programs/mod.rs"), &mods.iter().map(|m| format!("pub mod {m};\n")).collect::<String>());
         write(&out.join("src/lib.rs"), &format!(
