@@ -812,7 +812,7 @@ impl P {
         let mut v: Vec<String> = vec![];
         while let Some(t) = self.peek() {
             let u = t.s.to_uppercase();
-            if is_starter(&u) || stops.contains(&u.as_str()) || t.s == ")" || self.at_size_clause() {
+            if is_starter(&u) || u == "NOT" || stops.contains(&u.as_str()) || t.s == ")" || self.at_size_clause() {
                 break;
             }
             let (s, d) = (t.s.clone(), t.dot);
@@ -864,7 +864,7 @@ impl P {
         loop {
             let Some(t) = self.peek() else { break };
             let u = t.s.to_uppercase();
-            if is_starter(&u) || stops.contains(&u.as_str()) || self.ended && !v.is_empty() || self.at_size_clause() {
+            if is_starter(&u) || u == "NOT" || stops.contains(&u.as_str()) || self.ended && !v.is_empty() || self.at_size_clause() {
                 break;
             }
             if self.ended && v.is_empty() {
@@ -4175,6 +4175,36 @@ mod tests {
         let rs = to_rust(&p);
         assert!(rs.contains("sys_val(\"DATE8\")"), "{rs}");
     }
+    #[test]
+    fn not_at_end_is_not_swallowed_by_the_previous_statement() {
+        let src = "       PROGRAM-ID. R.
+       ENVIRONMENT DIVISION.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT F ASSIGN TO \"d.txt\" ORGANIZATION IS LINE SEQUENTIAL.
+       DATA DIVISION.
+       FILE SECTION.
+       FD F.
+       01 REC PIC X(10).
+       WORKING-STORAGE SECTION.
+       01 E PIC X VALUE \"N\".
+       PROCEDURE DIVISION.
+           OPEN INPUT F.
+           READ F
+               AT END MOVE \"Y\" TO E
+               NOT AT END DISPLAY REC
+           END-READ.
+           CLOSE F.
+           STOP RUN.
+";
+        let r = to_rust(&parse(src, false));
+        assert!(!r.contains("self.not ="), "{r}");
+        let body = &r[r.find("if self.rd_f() {").expect("read")..];
+        let (hit, miss) = body.split_once("} else {").expect("else");
+        assert!(hit.contains("self.rec"), "NOT AT END body: {r}");
+        assert!(miss.contains("self.e = "), "AT END body: {r}");
+    }
+
     #[test]
     fn evaluate_arms() {
         let src = "       PROGRAM-ID. E.
