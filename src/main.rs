@@ -141,7 +141,7 @@ fn scaffold(t: Target, out: &Path, mods: &[String]) {
     } else {
         if t == Target::RPoem {
             // 起動できるサーバー: POST /cobol_to.Program/Run {"program":"名前"} -> {"output":..}
-            let rp = std::env::var("RPOEM_DIR").unwrap_or_else(|_| "F:/RPoem".into()).replace('\\', "/");
+            let rp = std::env::var("RPOEM_DIR").unwrap_or_else(|_| "../RPoem".into()).replace('\\', "/");
             write(&out.join("Cargo.toml"), &format!("[package]\nname = \"cobol_to-out\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[lib]\nname = \"cobol_to_out\"\npath = \"src/lib.rs\"\n\n[[bin]]\nname = \"cobol_to-server\"\npath = \"src/main.rs\"\n\n[dependencies]\nopen-runo-poem-compat = {{ path = \"{rp}/crates/open-runo-poem-compat\" }}\nopen-runo-poem-compat-macro = {{ path = \"{rp}/crates/open-runo-poem-compat-macro\" }}\nserde_json = \"1\"\ntokio = {{ version = \"1\", features = [\"rt-multi-thread\", \"macros\", \"net\"] }}\n"));
             write(&out.join("src/main.rs"), SERVER_RS);
         } else {
