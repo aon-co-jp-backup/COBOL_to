@@ -432,3 +432,19 @@ Situação: uma ferramenta que detecta automaticamente o dialeto, o padrão e o 
 ## 完成まで作り切る方針 / Finish everything policy (2026-11-27)
 **日本語**: 全リポジトリで、**未確認は自動で確認し、未実施は実施し、未了は完成させる**(確認を求めず進める)。使用頻度が低いと判断される機能や、**1から作り直す大規模開発になる内容でも、やめずに最後まで開発・TEST・DEBUGする**(別の方式で済ませない、後回しにしない)。進め方: 調査(英語・日本語の検索とGitHub) → 設計 → 実装 → 実機/実データで確認 → 失敗は原因を直して再試験 → README・CLAUDE・PORTING・POLICY を日英で更新 → push。「できた」と書くのは実測した範囲だけ、確認できなかった所は「未確認」と正直に書く。例外(確認を取る): 元に戻せない削除、秘密の公開、所有者の認証・決済・実機操作が要るもの、利用者のシステム設定の変更。
 **English**: In every repository, **verify what is unverified, do what is not yet done, and finish what is unfinished** automatically, without asking. Even features that look rarely used, or work that means **a large rewrite from scratch, are developed, tested and debugged to the end** (no substituting another approach, no postponing). Method: research (English and Japanese search plus GitHub) -> design -> implement -> verify on real devices or data -> fix causes and retest on failure -> update README, CLAUDE, PORTING and POLICY in Japanese and English -> push. Write "done" only for what was measured, and say "unverified" honestly for the rest. Exceptions that still need confirmation: irreversible deletions, publishing secrets, anything needing the owner's authentication, payment or real-device actions, and changes to the user's system settings.
+
+## 2026-12-03 生成した Rust の整形と RPoem の既定の場所 / Formatting generated Rust and the RPoem default path
+
+**日本語**
+- `pl2pl web` が出力した Rust を `rustfmt` で整えるようにした(無い場合は知らせるだけ)。
+- COBOL_to の RPoem の既定の場所を `F:/RPoem` から `../RPoem` に変えた(環境変数 `RPOEM_DIR` は従来どおり)。以前の記録の「既定 `F:/RPoem`」はこの変更で古くなりました。Windows で `F:\RPoem` の隣でない場所に出力する場合は `RPOEM_DIR` を指定してください。
+- 確認(WSL): C と COBOL × rust-axum・rust-poem・rpoem の6通りで、整形の差分なし、ビルド・起動・呼び出し成功、画面200。試験は pl2pl 104件、COBOL_to 26件成功。
+- 未確認: fortran・cpp の出力の整形後の実行、Windows 上の生成。
+
+**English**
+- `pl2pl web` now formats the generated Rust with `rustfmt` (it only reports when rustfmt is unavailable).
+- COBOL_to's default RPoem location changed from `F:/RPoem` to `../RPoem` (`RPOEM_DIR` works as before). Earlier notes saying the default is `F:/RPoem` are outdated. On Windows, set `RPOEM_DIR` if the output is not next to RPoem.
+- Verified on WSL: C and COBOL with rust-axum, rust-poem and rpoem (six combinations) have no formatting diff, build, start, answer calls and serve the page (200). pl2pl 104 tests and COBOL_to 26 tests pass.
+- Unverified: running Fortran and C++ outputs after formatting, and generation on Windows.
+
+**再開メッセージ / Resume message**: 前の続きです。`F:\runo\PORTING.md` の末尾を読み、変換系(Fortran・C++ の出力、DB 付きの出力、2RPoRea、Reaxt、言語間変換)を生成物を実行して確かめながら 2026-12-03 21:00 まで確認なしで進めてください。 / Continuing: read the end of `F:\runo\PORTING.md` and keep verifying converter outputs (Fortran and C++, outputs with a database, 2RPoRea, Reaxt, cross-language conversion) until 2026-12-03 21:00 without asking.
