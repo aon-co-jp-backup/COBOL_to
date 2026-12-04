@@ -18,7 +18,7 @@ jobs:
           - { runner: windows-11-arm, arch: arm64, target: aarch64-pc-windows-msvc }
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with: { targets: "${{ matrix.target }}" }
       - run: cargo build --release --locked --target ${{ matrix.target }}
@@ -38,7 +38,7 @@ jobs:
           if (-not (Test-Path "$env:RUNNER_TEMP\out\src\programs\hello.rs")) { throw "conversion failed" }
           Start-Process "$d\unins000.exe" -ArgumentList "/VERYSILENT" -Wait
           if (Test-Path $d) { throw "uninstall left files" }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: "win-${{ matrix.arch }}", path: dist/*.exe }
 
   linux:
@@ -50,7 +50,7 @@ jobs:
           - { runner: ubuntu-24.04-arm, arch: arm64 }
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - name: Build dependencies (rfd needs wayland headers)
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends pkg-config libwayland-dev libxkbcommon-dev
@@ -67,7 +67,7 @@ jobs:
           test -f "$RUNNER_TEMP/out/src/programs/hello.rs"
           sudo dpkg -r cobol-to
           hash -r; test ! -e /usr/bin/cobol_to
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: "linux-${{ matrix.arch }}", path: "dist/*" }
 
   macos:
@@ -79,7 +79,7 @@ jobs:
           - { runner: macos-15-intel, arch: x64, target: x86_64-apple-darwin }
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with: { targets: "${{ matrix.target }}" }
       - run: cargo build --release --locked --target ${{ matrix.target }}
@@ -92,7 +92,7 @@ jobs:
           sudo installer -pkg dist/*.pkg -target /
           /usr/local/bin/cobol_to --src tests/samples --target rpoem --out "$RUNNER_TEMP/out" </dev/null
           test -f "$RUNNER_TEMP/out/src/programs/hello.rs"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: "macos-${{ matrix.arch }}", path: dist/*.pkg }
 
   publish:
@@ -100,7 +100,7 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with: { path: out, merge-multiple: true }
       - name: SHA-256 と Release 作成
         env: { GH_TOKEN: "${{ github.token }}" }
