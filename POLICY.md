@@ -329,3 +329,21 @@ Policy: no new REST (Connect/gRPC), never write secrets, keep unsupported items 
 **引っ越し可能な再開メッセージ / Portable resume message**
 - 日本語: 前の続きです。`github.com/aon-co-jp/pl2pl`、`COBOL_to`、`runo` を clone し、`runo/PORTING.md` の末尾を読んでください。次は引数・入力を持つプログラム、SQL を使う COBOL の go 出力、PHP の実行確認(php-cli が必要)です。pl2pl 最優先、確認不要、実測してから完了、秘密は書かない、新しい REST は作らない、毎回日英で README・CLAUDE・PORTING・POLICY を更新して commit・push・VPS 反映、返答は日本語のみ。期限は 2026-12-04 07:00。
 - English: Continuing. Clone `aon-co-jp/pl2pl`, `COBOL_to` and `runo` and read the end of `runo/PORTING.md`. Next: programs with arguments or input, COBOL using SQL with go, and running the PHP bridge (needs php-cli). pl2pl first, no confirmation needed, verify before claiming done, no secrets, no new REST, update the four docs in Japanese and English, commit, push and update the VPS each time, reply in Japanese. Deadline 2026-12-04 07:00.
+
+## 2026-12-04 COBOL の Java 出力サーバーが固まらない・例外に応答する / COBOL Java output server: no hang, errors answered
+
+**日本語**
+- 直した内容(COBOL_to と pl2pl 同梱版): プログラムが例外を出すと応答なしで切断していたのを 500 に、30秒で終わらないと 504 に、64KiB 超の本文は 400 から 413 に、応答に nosniff を追加。変換先の説明文の古い「ファイル入出力などは未対応」も直した。
+- 実測(Windows・Java 17): 見本20本と無限ループ1本を Java に変換・コンパイルして呼び出し。19本が200、`misc`(CALL の呼び先が未登録)は500、無限ループは504。無い名前404、壊れた本文400、大きい本文413、GET 405、その後も応答。Rust の試験は両方27件成功。
+- 注意: 504 の後もそのスレッドは動き続ける。SQL の見本はハンドラ未登録のため SQLCODE=-1。出力内容と Python 版との一致は今回は比べていない。
+- 姉妹の確認: 2RPoRea・Reaxt・RMojo・2RFastAPI のコードに 0.0.0.0 の指定は見つからない。RPoRea の 0.0.0.0 は接続元が不明なときの値で待ち受けではない。Reaxt を RPoRea で動かすと本文は 1MiB が上限(コードで確認、今回は実行していない)。
+
+**English**
+- Fixed (COBOL_to and the copy bundled in pl2pl): a program exception dropped the connection and now answers 500; a run over 30 s answers 504; a body over 64 KiB answers 413 instead of 400; responses send nosniff. The outdated target description saying file I/O was unsupported is corrected.
+- Verified (Windows, Java 17): 20 samples plus one endless loop converted, compiled and called. 19 answer 200, `misc` (unregistered CALL target) 500, the loop 504. Unknown name 404, broken body 400, large body 413, GET 405, and the server keeps answering. 27 Rust tests pass in both copies.
+- Note: the thread keeps running after a 504. SQL samples report SQLCODE=-1 without a handler. Output text was not compared with the Python target this time.
+- Sister repositories: no 0.0.0.0 setting found in 2RPoRea, Reaxt, RMojo or 2RFastAPI code. The 0.0.0.0 in RPoRea is the unknown-peer value, not a listen address. A Reaxt app on RPoRea limits bodies to 1 MiB (read in code, not run this time).
+
+**引っ越し可能な再開メッセージ / Portable resume message**
+- 日本語: 前の続きです。`github.com/aon-co-jp/pl2pl` と `runo` を clone し、`runo/PORTING.md` の末尾を読んでください。次は COBOL の Java 出力と Python 出力の内容の一致確認、COBOL の Rust・Python 出力のサーバーの例外と時間切れの確認。期限は 2026-12-05 12:55。pl2pl 関連最優先、実測してから完了(push 後は CI も確認)、秘密は書かない、新しい REST は作らない、日英で README・CLAUDE・PORTING・POLICY を読んで更新して commit・push・VPS 反映、返答は日本語のみ。php-cli・Sinatra・Mojolicious の導入と RFastAPI の公開は許可があるまで行わない。
+- English: Continuing. Clone `aon-co-jp/pl2pl` and `runo` and read the end of `runo/PORTING.md`. Next: compare COBOL Java output with Python output, and check error and timeout handling of the COBOL Rust and Python servers. Deadline 2026-12-05 12:55. pl2pl first, verify before claiming done (check CI after pushing), no secrets, no new REST, update the four docs in Japanese and English, commit, push and update the VPS, reply in Japanese. Do not install php-cli, Sinatra or Mojolicious, or publish RFastAPI, until permitted.
