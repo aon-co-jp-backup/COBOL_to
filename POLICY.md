@@ -397,3 +397,17 @@ Policy: no new REST (Connect/gRPC), never write secrets, keep unsupported items 
 - Added `tests/run-e2e.sh`: converts the samples to Python, Rust and Java, runs them and compares with the Python output. SQL samples and misc (the Python output raises) are not compared.
 - Added `.github/workflows/test.yml` (unit tests on three OSes, the comparison, and a build check of the RPoem output; on push and daily).
 - Local results (Windows): 27 unit tests pass, all 24 comparisons match, `cargo check` of the RPoem output succeeds.
+
+## 2026-12-05 opentelemetry-api 1.46.0 を除外 / Exclude opentelemetry-api 1.46.0
+
+**日本語**
+- 症状: 最新を入れると FastAPI のアプリが全リクエストで 500(`TypeError: get_logger() takes 1 positional argument ...`)。
+- 確認(WSL): fastapi 0.165.1 は opentelemetry-api 1.46.0 で失敗し、1.45.0 では 200。
+- 対応: 生成する `requirements.txt` と CI の `pip install` に `opentelemetry-api!=1.46.0` を足した。この版だけを除くので、直った後の版はそのまま入る。
+- すでに生成したアプリは、この1行を自分で足してください。
+
+**English**
+- Symptom: with the latest packages every request to a FastAPI app returned 500 (`TypeError: get_logger() takes 1 positional argument ...`).
+- Verified (WSL): fastapi 0.165.1 fails with opentelemetry-api 1.46.0 and returns 200 with 1.45.0.
+- Fix: added `opentelemetry-api!=1.46.0` to generated `requirements.txt` files and CI `pip install` lines. Only that release is excluded, so later fixed releases are picked up.
+- Apps generated earlier need that line added by hand.
