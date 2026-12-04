@@ -1,0 +1,61 @@
+name: test
+
+# push・PR と毎日: 単体試験、Python / Rust / Java 出力の通し比較、RPoem 出力のビルド検査。
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '53 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends pkg-config libwayland-dev libxkbcommon-dev
+      - run: cargo test --release --locked
+
+  generated-run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.x" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends pkg-config libwayland-dev libxkbcommon-dev
+      - run: CARGO_T="$RUNNER_TEMP/target" bash tests/run-e2e.sh
+
+  generated-rpoem:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: COBOL_to }
+      - uses: actions/checkout@v4
+        with: { repository: aon-co-jp/RPoem, path: RPoem }
+      - uses: actions/checkout@v4
+        with: { repository: aon-co-jp/open-web-server, path: open-web-server }
+      - uses: actions/checkout@v4
+        with: { repository: aon-co-jp/RS-SmartTCP, path: RS-SmartTCP }
+      - uses: actions/checkout@v4
+        with: { repository: aon-co-jp/open-raid-z, path: open-raid-z }
+      - uses: actions/checkout@v4
+        with: { repository: aon-co-jp/open-cpu, path: open-cpu }
+      - uses: actions/checkout@v4
+        with: { repository: aon-co-jp/RS-JSON, path: RS-JSON }
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends pkg-config libwayland-dev libxkbcommon-dev
+      - name: 見本を rpoem へ変換してビルド検査
+        run: |
+          cargo build --release --locked --manifest-path COBOL_to/Cargo.toml
+          RPOEM_DIR="$GITHUB_WORKSPACE/RPoem" COBOL_to/target/release/cobol_to --src COBOL_to/tests/samples --target rpoem --out "$RUNNER_TEMP/out" </dev/null
+          cd "$RUNNER_TEMP/out" && cargo check
