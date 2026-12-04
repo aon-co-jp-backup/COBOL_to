@@ -385,3 +385,15 @@ Policy: no new REST (Connect/gRPC), never write secrets, keep unsupported items 
 **引っ越し可能な再開メッセージ / Portable resume message**
 - 日本語: 前の続きです。`github.com/aon-co-jp/pl2pl` と `runo` を clone し、`runo/PORTING.md` の末尾を読んでください。次は COBOL 以外の言語の出力の内容比較(Java→各出力、Fortran・C の web 出力)の抜けの確認。期限は 2026-12-05 12:55。pl2pl 関連最優先、実測してから完了(push 後は CI も確認)、秘密は書かない、新しい REST は作らない、日英で README・CLAUDE・PORTING・POLICY を読んで更新して commit・push・VPS 反映、返答は日本語のみ。php-cli・Sinatra・Mojolicious の導入、JDBC ドライバーの取得、RFastAPI の公開は許可があるまで行わない。
 - English: Continuing. Clone `aon-co-jp/pl2pl` and `runo` and read the end of `runo/PORTING.md`. Next: look for gaps in output comparisons for other languages (Java conversions, Fortran and C web outputs). Deadline 2026-12-05 12:55. pl2pl first, verify before claiming done (check CI after pushing), no secrets, no new REST, update the four docs in Japanese and English, commit, push and update the VPS, reply in Japanese. Do not install php-cli, Sinatra or Mojolicious, download a JDBC driver, or publish RFastAPI until permitted.
+
+## 2026-12-05 出力の通し比較と試験の CI / End-to-end output comparison and a test workflow
+
+**日本語**
+- `tests/run-e2e.sh` を追加。見本を Python・Rust・Java へ変換して実行し、Python の出力と比べる。SQL の見本と misc(Python 側が例外)は比較しない。
+- `.github/workflows/test.yml` を追加(3つの OS の単体試験、通し比較、RPoem 出力のビルド検査。push と毎日)。
+- 手元(Windows)の結果: 単体27件、通し比較は24件すべて一致、RPoem 出力の `cargo check` 成功。
+
+**English**
+- Added `tests/run-e2e.sh`: converts the samples to Python, Rust and Java, runs them and compares with the Python output. SQL samples and misc (the Python output raises) are not compared.
+- Added `.github/workflows/test.yml` (unit tests on three OSes, the comparison, and a build check of the RPoem output; on push and daily).
+- Local results (Windows): 27 unit tests pass, all 24 comparisons match, `cargo check` of the RPoem output succeeds.
