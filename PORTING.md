@@ -588,3 +588,15 @@ Status: a tool that auto-detects the COBOL dialect, standard and source format a
 **引っ越し可能な再開メッセージ / Portable resume message**
 - 日本語: `github.com/aon-co-jp/COBOL_to` と `pl2pl`・`runo` を clone し、各 PORTING.md の末尾を読んでください。次は test の CI(PHP・Laravel)の確認。秘密は書かない、新しい REST は作らない、実測してから完了、返答は日本語のみ。
 - English: Clone `github.com/aon-co-jp/COBOL_to`, `pl2pl` and `runo` and read the end of each PORTING.md. Next: check the PHP and Laravel steps of the test workflow. No secrets, no new REST, verify before claiming done, reply in Japanese.
+
+## 2026-12-05 PHP と Laravel の CI 確認 / PHP and Laravel verified in CI
+
+**日本語**
+- `1841ec9` の test の CI が全ジョブ成功。PHP と Laravel の出力はどちらも見本19本が Python 版と一致(SQL は SQLite)。`misc` は Python 版も失敗するため対象外。SQLite 以外の実データベースは未確認。
+
+**English**
+- All jobs of the test workflow passed for `1841ec9`. Both PHP and Laravel outputs match the Python output on 19 samples (SQL on SQLite). `misc` is excluded because the Python output itself fails. Real databases other than SQLite are unverified.
+
+**引っ越し可能な再開メッセージ / Portable resume message**
+- 日本語: `github.com/aon-co-jp/COBOL_to` と `pl2pl`・`runo` を clone し、各 PORTING.md の末尾を読んでください。秘密は書かない、新しい REST は作らない、実測してから完了、返答は日本語のみ。
+- English: Clone `github.com/aon-co-jp/COBOL_to`, `pl2pl` and `runo` and read the end of each PORTING.md. No secrets, no new REST, verify before claiming done, reply in Japanese.
