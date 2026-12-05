@@ -36,6 +36,19 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends pkg-config libwayland-dev libxkbcommon-dev
       - run: CARGO_T="$RUNNER_TEMP/target" bash tests/run-e2e.sh
 
+  generated-php:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.x" }
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends pkg-config libwayland-dev libxkbcommon-dev
+      - run: cargo build --release --locked
+      - name: PHP の出力を Python 版と比較
+        run: COBOL_TO="$PWD/target/release/cobol_to" bash tests/run-php.sh
+      - name: Laravel の出力を起動して Python 版と比較
+        run: COBOL_TO="$PWD/target/release/cobol_to" bash tests/run-laravel.sh
+
   generated-rpoem:
     runs-on: ubuntu-latest
     steps:

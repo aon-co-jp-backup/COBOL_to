@@ -516,3 +516,17 @@ Status: a tool that auto-detects the COBOL dialect, standard and source format a
 - Verified (WSL): fastapi 0.165.1 fails with opentelemetry-api 1.46.0 and returns 200 with 1.45.0.
 - Fix: added `opentelemetry-api!=1.46.0` to generated `requirements.txt` files and CI `pip install` lines. Only that release is excluded, so later fixed releases are picked up.
 - Apps generated earlier need that line added by hand.
+
+## 2026-12-05 PHP と Laravel への変換を追加 / Added PHP and Laravel targets
+
+**日本語**
+- `--target php`(PHP の標準機能だけ。`php -S 127.0.0.1:8080 server.php`)と `--target laravel`(Laravel 13。`composer install` のあと `php -S 127.0.0.1:8080 -t public public/index.php`)を追加(pl2pl 同梱版から反映)。入口は Connect の `POST /cobol_to.Program/Run` だけ。
+- 実測: 単体試験27件成功。手元の PHP で SQL を使わない見本12本が Python 版と一致、入口は 200・404・405・413。SQL の7本は手元の PHP に SQLite の PDO が無く未確認で、CI の `tests/run-php.sh`・`tests/run-laravel.sh` で確かめる(結果は push 後)。
+
+**English**
+- Added `--target php` (plain PHP; `php -S 127.0.0.1:8080 server.php`) and `--target laravel` (Laravel 13; `composer install`, then `php -S 127.0.0.1:8080 -t public public/index.php`), ported from the copy bundled in pl2pl. The only entry is the Connect call `POST /cobol_to.Program/Run`.
+- Measured: 27 unit tests pass. With the local PHP the 12 samples without SQL match the Python output; the entry answers 200, 404, 405 and 413. The 7 SQL samples are unverified locally (no SQLite PDO) and are checked in CI by `tests/run-php.sh` and `tests/run-laravel.sh` (after pushing).
+
+**引っ越し可能な再開メッセージ / Portable resume message**
+- 日本語: `github.com/aon-co-jp/COBOL_to` と `pl2pl`・`runo` を clone し、各 PORTING.md の末尾を読んでください。次は test の CI(PHP・Laravel)の確認。秘密は書かない、新しい REST は作らない、実測してから完了、返答は日本語のみ。
+- English: Clone `github.com/aon-co-jp/COBOL_to`, `pl2pl` and `runo` and read the end of each PORTING.md. Next: check the PHP and Laravel steps of the test workflow. No secrets, no new REST, verify before claiming done, reply in Japanese.
